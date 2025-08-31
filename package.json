@@ -1,0 +1,50 @@
+{
+  "name": "aegis-weathery",
+  "version": "2.0.0",
+  "description": "The Ultimate Supportive(Aegis) Weather Place",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "build": "echo 'Build process for production deployment'",
+    "test": "echo 'Test suite would go here'"
+  },
+  "keywords": [
+    "weather", 
+    "forecast", 
+    "meteorology",
+    "air-quality",
+    "climate",
+    "professional",
+    "dashboard",
+    "express", 
+    "nodejs",
+    "api"
+  ],
+  "author": "HoshinoTK",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "node-fetch": "^2.6.7",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "compression": "^1.7.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "eslint": "^8.57.0",
+    "prettier": "^3.1.0"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tareq-Khalil/Aegis-Weathery.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Tareq-Khalil/Aegis-Weathery/issues"
+  },
+  "homepage": "https://github.com/Tareq-Khalil/Aegis-Weathery#readme"
+}

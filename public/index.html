@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aegis Weathery</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-cloud-sun-rain"></i>
+                <span>Aegis Weathery</span>
+            </div>
+            <div class="nav-menu">
+                <button class="nav-item active" data-tab="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-tab="forecast">
+                    <i class="fas fa-calendar-week"></i>
+                    <span>7-Day Forecast</span>
+                </button>
+                <button class="nav-item" data-tab="hourly">
+                    <i class="fas fa-clock"></i>
+                    <span>24-Hour</span>
+                </button>
+                <button class="nav-item" data-tab="maps">
+                    <i class="fas fa-map"></i>
+                    <span>Weather Maps</span>
+                </button>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <div class="units-toggle">
+                    <button class="unit-btn active" data-unit="metric">°C</button>
+                    <button class="unit-btn" data-unit="imperial">°F</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">        <div class="search-section">
+            <div class="search-container">
+                <div class="search-input-group">
+                    <i class="fas fa-search search-icon"></i>
+                    <input 
+                        type="text" 
+                        id="cityInput" 
+                        placeholder="Search for cities worldwide..." 
+                        autocomplete="off"
+                    >
+                    <button class="current-location-btn" id="locationBtn" title="Use current location">
+                        <i class="fas fa-location-arrow"></i>
+                    </button>
+                </div>
+                <div class="search-suggestions" id="searchSuggestions"></div>
+            </div>
+        </div>
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner">
+                <div class="spinner-circle"></div>
+                <p>Fetching weather data...</p>
+            </div>
+        </div>
+        <div class="error-container" id="errorContainer">
+            <div class="error-content">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>Oops! Something went wrong</h3>
+                <p id="errorMessage"></p>
+                <button class="retry-btn" id="retryBtn">Try Again</button>
+            </div>
+        </div>
+        <div class="tab-content active" id="dashboard">
+            <div class="weather-hero">
+                <div class="hero-background" id="heroBackground"></div>
+                <div class="hero-content">
+                    <div class="location-info">
+                        <h1 id="currentLocation">Select a city to get started</h1>
+                        <p id="currentDateTime"></p>
+                    </div>
+                    <div class="current-weather">
+                        <div class="weather-main">
+                            <div class="weather-icon-large" id="currentWeatherIcon">
+                                <i class="fas fa-cloud-sun"></i>
+                            </div>
+                            <div class="temperature-display">
+                                <span class="temperature-large" id="currentTemperature">--</span>
+                                <div class="temperature-details">
+                                    <p class="feels-like">Feels like <span id="feelsLike">--</span>°</p>
+                                    <p class="weather-description" id="weatherDescription">--</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="weather-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-eye"></i>
+                                <span class="stat-label">Visibility</span>
+                                <span class="stat-value" id="visibility">-- km</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-wind"></i>
+                                <span class="stat-label">Wind</span>
+                                <span class="stat-value" id="windSpeed">-- m/s</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-tint"></i>
+                                <span class="stat-label">Humidity</span>
+                                <span class="stat-value" id="humidity">--%</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-thermometer-half"></i>
+                                <span class="stat-label">Pressure</span>
+                                <span class="stat-value" id="pressure">-- hPa</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="details-grid">
+                <div class="detail-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-sun"></i> Sun & Moon</h3>
+                    </div>
+                    <div class="sun-moon-content">
+                        <div class="sun-info">
+                            <div class="sun-item">
+                                <i class="fas fa-sunrise"></i>
+                                <div>
+                                    <span class="label">Sunrise</span>
+                                    <span class="value" id="sunrise">--:--</span>
+                                </div>
+                            </div>
+                            <div class="sun-item">
+                                <i class="fas fa-sunset"></i>
+                                <div>
+                                    <span class="label">Sunset</span>
+                                    <span class="value" id="sunset">--:--</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="moon-phase" id="moonPhase">
+                            <i class="fas fa-moon"></i>
+                            <span>New Moon</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="detail-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-leaf"></i> Air Quality</h3>
+                    </div>
+                    <div class="air-quality-content" id="airQualityContent">
+                        <div class="aqi-display">
+                            <div class="aqi-value" id="aqiValue">--</div>
+                            <div class="aqi-label" id="aqiLabel">Loading...</div>
+                        </div>
+                        <div class="air-components" id="airComponents"></div>
+                    </div>
+                </div>
+                <div class="detail-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-chart-line"></i> Weather Trends</h3>
+                    </div>
+                    <div class="trends-content">
+                        <div class="trend-item">
+                            <i class="fas fa-temperature-high"></i>
+                            <div>
+                                <span class="trend-label">UV Index</span>
+                                <span class="trend-value" id="uvIndex">--</span>
+                            </div>
+                        </div>
+                        <div class="trend-item">
+                            <i class="fas fa-cloud"></i>
+                            <div>
+                                <span class="trend-label">Cloud Cover</span>
+                                <span class="trend-value" id="cloudCover">--%</span>
+                            </div>
+                        </div>
+                        <div class="trend-item">
+                            <i class="fas fa-compass"></i>
+                            <div>
+                                <span class="trend-label">Wind Direction</span>
+                                <span class="trend-value" id="windDirection">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="detail-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-clock"></i> Quick Forecast</h3>
+                    </div>
+                    <div class="quick-forecast" id="quickForecast">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="tab-content" id="forecast">
+            <div class="tab-header">
+                <h2><i class="fas fa-calendar-week"></i> 7-Day Weather Forecast</h2>
+                <p>Extended weather outlook for the week ahead</p>
+            </div>
+            <div class="forecast-grid" id="forecastGrid">
+            </div>
+        </div>
+        <div class="tab-content" id="hourly">
+            <div class="tab-header">
+                <h2><i class="fas fa-clock"></i> 24-Hour Forecast</h2>
+                <p>Hourly weather conditions for the next 24 hours</p>
+            </div>
+            <div class="hourly-scroll-container">
+                <div class="hourly-forecast" id="hourlyForecast">
+                </div>
+            </div>
+        </div>
+        <div class="tab-content" id="maps">
+            <div class="tab-header">
+                <h2><i class="fas fa-map"></i> Weather Maps</h2>
+                <p>Visualize weather patterns and conditions</p>
+            </div>
+            <div class="maps-container">
+                <div class="map-controls">
+                    <button class="map-layer-btn active" data-layer="temp">
+                        <i class="fas fa-thermometer-half"></i>
+                        Temperature
+                    </button>
+                    <button class="map-layer-btn" data-layer="precipitation">
+                        <i class="fas fa-cloud-rain"></i>
+                        Precipitation
+                    </button>
+                    <button class="map-layer-btn" data-layer="wind">
+                        <i class="fas fa-wind"></i>
+                        Wind Speed
+                    </button>
+                    <button class="map-layer-btn" data-layer="pressure">
+                        <i class="fas fa-compress-arrows-alt"></i>
+                        Pressure
+                    </button>
+                </div>
+                <div id="weatherMap" style="height: 500px; width: 100%; border-radius: 10px;"></div>
+            </div>
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Aegis Weathery</h4>
+                <p>The Ultimate Supportive(Aegis) Weather Place.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Features</h4>
+                <ul>
+                    <li>7-Day Forecasts</li>
+                    <li>Hourly Updates</li>
+                    <li>Air Quality Index</li>
+                    <li>Weather Maps</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Data Sources</h4>
+                <p>Powered by OpenWeatherMap API</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Aegis Weathery. Made by HoshinoTK for Otakus</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
